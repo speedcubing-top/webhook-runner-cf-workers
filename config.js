@@ -15,6 +15,14 @@ speedcubingserver
 - mc-server-image-builder: build-lobby
 - mc-server-image-builder: build-mlgrush
 - mc-server-image-builder: build-reduce
+server-language
+- mc-server-image-builder: build-clutch
+- mc-server-image-builder: build-fastbuilder
+- mc-server-image-builder: build-knockbackffa
+- mc-server-image-builder: build-limbo
+- mc-server-image-builder: build-lobby
+- mc-server-image-builder: build-mlgrush
+- mc-server-image-builder: build-reduce
 speedcubingproxy
 - mc-server-image-builder: build-proxy
 clutch
@@ -71,6 +79,40 @@ export default {
     },
     {
       path: "/github/speedcubing-top/speedcubingserver/build",
+      run: [
+        `curl -X POST https://api.github.com/repos/speedcubing-top/mc-server-image-builder/actions/workflows/build-clutch.yml/dispatches \
+        -H "Authorization: Bearer \${GITHUB_TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{"ref":"main"}'`,
+        `curl -X POST https://api.github.com/repos/speedcubing-top/mc-server-image-builder/actions/workflows/build-fastbuilder.yml/dispatches \
+        -H "Authorization: Bearer \${GITHUB_TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{"ref":"main"}'`,
+        `curl -X POST https://api.github.com/repos/speedcubing-top/mc-server-image-builder/actions/workflows/build-knockbackffa.yml/dispatches \
+        -H "Authorization: Bearer \${GITHUB_TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{"ref":"main"}'`,
+        `curl -X POST https://api.github.com/repos/speedcubing-top/mc-server-image-builder/actions/workflows/build-limbo.yml/dispatches \
+        -H "Authorization: Bearer \${GITHUB_TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{"ref":"main"}'`,
+        `curl -X POST https://api.github.com/repos/speedcubing-top/mc-server-image-builder/actions/workflows/build-lobby.yml/dispatches \
+        -H "Authorization: Bearer \${GITHUB_TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{"ref":"main"}'`,
+        `curl -X POST https://api.github.com/repos/speedcubing-top/mc-server-image-builder/actions/workflows/build-mlgrush.yml/dispatches \
+        -H "Authorization: Bearer \${GITHUB_TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{"ref":"main"}'`,
+        `curl -X POST https://api.github.com/repos/speedcubing-top/mc-server-image-builder/actions/workflows/build-reduce.yml/dispatches \
+        -H "Authorization: Bearer \${GITHUB_TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{"ref":"main"}'`
+      ]
+    },
+    {
+      // language files are baked into every game server image
+      path: "/github/speedcubing-top/server-language/build",
       run: [
         `curl -X POST https://api.github.com/repos/speedcubing-top/mc-server-image-builder/actions/workflows/build-clutch.yml/dispatches \
         -H "Authorization: Bearer \${GITHUB_TOKEN}" \
